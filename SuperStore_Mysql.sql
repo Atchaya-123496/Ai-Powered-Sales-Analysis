@@ -129,7 +129,7 @@ SELECT
     COUNT(DISTINCT Order_ID) AS Total_Orders,
     SUM(Sales) AS Total_Sales,
     SUM(Profit) AS Total_Profit,
-    AVG(Ship_Date - Order_Date) AS Average_Shipping_Days
+    AVG(DATEDIFF(Ship_Date, Order_Date)) AS Average_Shipping_Days
 FROM superstore_clean
 GROUP BY Ship_Mode
 ORDER BY Total_Orders DESC;
