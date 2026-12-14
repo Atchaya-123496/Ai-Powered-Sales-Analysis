@@ -160,7 +160,7 @@ The dashboard includes:
 
 The dashboard helps users explore business performance and identify important sales patterns.
 
-![Power BI Dashboard](Dashboard.png)
+![Power BI Dashboard](images/Dashboard.png)
 
 ## Business Insights and Recommendations
 
