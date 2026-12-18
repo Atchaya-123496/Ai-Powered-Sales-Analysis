@@ -273,7 +273,32 @@ with col2:
         "Category Profit",
         f"${category_filtered_df['Profit'].sum():,.2f}"
     )
+# -------------------------------
+# REGION FILTER
+# -------------------------------
+st.divider()
+st.header("🌎 Filter Sales by Region")
 
+selected_region = st.selectbox(
+    "Select Region",
+    sorted(df["Region"].unique())
+)
+
+region_filtered_df = df[df["Region"] == selected_region]
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.metric(
+        "Region Sales",
+        f"${region_filtered_df['Sales'].sum():,.2f}"
+    )
+
+with col2:
+    st.metric(
+        "Region Profit",
+        f"${region_filtered_df['Profit'].sum():,.2f}"
+    )
 
 
 
