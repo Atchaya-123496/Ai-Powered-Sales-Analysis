@@ -247,6 +247,33 @@ st.line_chart(
     y_label="Total Sales"
 )
 
+# -------------------------------
+# CATEGORY FILTER
+# -------------------------------
+st.divider()
+st.header("📦 Filter Sales by Category")
+
+selected_category = st.selectbox(
+    "Select Category",
+    sorted(df["Category"].unique())
+)
+
+category_filtered_df = df[df["Category"] == selected_category]
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.metric(
+        "Category Sales",
+        f"${category_filtered_df['Sales'].sum():,.2f}"
+    )
+
+with col2:
+    st.metric(
+        "Category Profit",
+        f"${category_filtered_df['Profit'].sum():,.2f}"
+    )
+
 
 
 
