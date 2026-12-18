@@ -163,6 +163,31 @@ st.bar_chart(
 )
 
 
+# -------------------------------
+# REGION-WISE SALES ANALYSIS
+# -------------------------------
+
+st.divider()
+
+st.header("🌎 Region-wise Sales Analysis")
+
+region_sales = (
+    df.groupby("Region")["Sales"]
+    .sum()
+    .reset_index()
+    .sort_values("Sales", ascending=False)
+)
+
+st.bar_chart(
+    region_sales,
+    x="Region",
+    y="Sales",
+    x_label="Region",
+    y_label="Total Sales"
+)
+
+
+
 
 
 # -------------------------------
