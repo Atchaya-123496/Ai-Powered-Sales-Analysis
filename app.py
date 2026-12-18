@@ -299,6 +299,20 @@ with col2:
         "Region Profit",
         f"${region_filtered_df['Profit'].sum():,.2f}"
     )
+    
+# -------------------------------
+# DOWNLOAD FILTERED DATA
+# -------------------------------
+st.subheader("📥 Download Region Data")
+
+csv_data = region_filtered_df.to_csv(index=False).encode("utf-8")
+
+st.download_button(
+    label="Download CSV",
+    data=csv_data,
+    file_name=f"{selected_region}_Sales_Data.csv",
+    mime="text/csv"
+)
 
 
 
