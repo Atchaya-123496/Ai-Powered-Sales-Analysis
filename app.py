@@ -1,9 +1,12 @@
 
-
 import streamlit as st
 import pandas as pd
 import joblib
 from pathlib import Path
+
+# -------------------------------
+# PAGE CONFIGURATION
+# -------------------------------
 
 st.set_page_config(
     page_title="AI-Powered Sales Analysis",
@@ -13,34 +16,198 @@ st.set_page_config(
 
 BASE_DIR = Path(__file__).parent
 
-st.title("📊 AI-Powered Sales Analysis")
-st.caption("Sales Analysis and Prediction using Python and Machine Learning")
+DATA_PATH = BASE_DIR / "data" / "Superstore_UTF8.csv"
+MODEL_PATH = BASE_DIR / "models" / "sales_prediction_model.pkl"
 
-# Load dataset
+
+# -------------------------------
+# LOAD DATASET
+# -------------------------------
+
 @st.cache_data
 def load_data():
-    return pd.read_csv(BASE_DIR / "data" / "Superstore_UTF8.csv")
+    return pd.read_csv(DATA_PATH)
 
-df = load_data()
 
-st.success("Dataset loaded successfully!")
+try:
+    df = load_data()
+    st.success("Dataset loaded successfully!")
 
-# KPI Calculations
-total_sales = df["Sales"].sum()
-total_profit = df["Profit"].sum()
-total_orders = df["Order ID"].nunique()
-total_quantity = df["Quantity"].sum()
+except Exception as e:
+    st.error(f"Dataset loading error: {e}")
+    st.stop()
 
-# KPI Cards
-st.subheader("Business Overview")
+
+# -------------------------------
+# LOAD MACHINE LEARNING MODEL
+# -------------------------------
+
+@st.cache_resource
+def load_model():
+    return joblib.load(MODEL_PATH)
+
+
+try:
+    model = load_model()
+    st.success("Machine Learning Model Loaded Successfully!")
+
+except Exception as e:
+    st.error(f"Model loading error: {e}")
+    st.stop()
+
+
+# -------------------------------
+# PROJECT TITLE
+# -------------------------------
+
+st.title("📊 AI-Powered Sales Analysis")
+
+st.write(
+    "Sales Analysis and Prediction using Python and Machine Learning"
+)
+
+
+# -------------------------------
+# BUSINESS OVERVIEW
+# -------------------------------
+
+st.header("Business Overview")
 
 col1, col2, col3, col4 = st.columns(4)
 
-col1.metric("Total Sales", f"${total_sales:,.2f}")
-col2.metric("Total Profit", f"${total_profit:,.2f}")
-col3.metric("Total Orders", f"{total_orders:,}")
-col4.metric("Total Quantity", f"{total_quantity:,}")
+with col1:
+    total_sales = df["Sales"].sum()
+    st.metric("Total Sales", f"${total_sales:,.2f}")
 
-# Dataset Preview
-st.subheader("Dataset Preview")
-st.dataframe(df.head(10), use_container_width=True)
+with col2:
+    total_profit = df["Profit"].sum()
+    st.metric("Total Profit", f"${total_profit:,.2f}")
+
+with col3:
+    total_orders = df["Order ID"].nunique()
+    st.metric("Total Orders", f"{total_orders:,}")
+
+with col4:
+    total_quantity = df["Quantity"].sum()
+    st.metric("Total Quantity", f"{total_quantity:,}")
+
+
+# -------------------------------
+# DATASET PREVIEW
+# -------------------------------
+
+st.header("Dataset Preview")
+
+st.dataframe(
+    df,
+    use_container_width=True
+)
+
+st.write("Total Records:", f"{df.shape[0]:,}")
+st.write("Total Columns:", df.shape[1])
+
+
+# -------------------------------
+# AI SALES PREDICTION
+# -------------------------------
+
+st.divider()
+
+st.header("🤖 AI Sales Prediction")
+
+st.write(
+    "Enter the details below to predict monthly sales "
+    "using the trained Linear Regression model."
+)
+
+with st.form("prediction_form"):
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        year = st.number_input(
+            "Year",
+            min_value=2014,
+            max_value=2035,
+            value=2018,
+            step=1
+        )
+
+        month_number = st.selectbox(
+            "Month",
+            options=list(range(1, 13)),
+            format_func=lambda x: pd.Timestamp(
+                month=x, day=1, year=2024
+            ).strftime("%B")
+        )
+
+        lag_1 = st.number_input(
+            "Previous Month Sales (Lag_1)",
+            min_value=0.0,
+            value=50000.0,
+            step=1000.0
+        )
+
+    with col2:
+        lag_2 = st.number_input(
+            "Sales 2 Months Before (Lag_2)",
+            min_value=0.0,
+            value=48000.0,
+            step=1000.0
+        )
+
+        lag_3 = st.number_input(
+            "Sales 3 Months Before (Lag_3)",
+            min_value=0.0,
+            value=45000.0,
+            step=1000.0
+        )
+
+    predict_button = st.form_submit_button(
+        "Predict Sales"
+    )
+
+
+# -------------------------------
+# PREDICTION OUTPUT
+# -------------------------------
+
+if predict_button:
+
+    input_data = pd.DataFrame(
+        [[year, month_number, lag_1, lag_2, lag_3]],
+        columns=[
+            "Year",
+            "Month_Number",
+            "Lag_1",
+            "Lag_2",
+            "Lag_3"
+        ]
+    )
+
+    try:
+        prediction = model.predict(input_data)[0]
+
+        st.subheader("Prediction Result")
+
+        st.metric(
+            label="Predicted Monthly Sales",
+            value=f"${prediction:,.2f}"
+        )
+
+        st.success("Sales prediction generated successfully!")
+
+    except Exception as e:
+        st.error(f"Prediction error: {e}")
+
+
+# -------------------------------
+# FOOTER
+# -------------------------------
+
+st.divider()
+
+st.caption(
+    "AI-Powered Sales Analysis | Python | Machine Learning | Streamlit"
+)
+
