@@ -99,10 +99,10 @@ with col4:
 st.header("Dataset Preview")
 
 st.dataframe(
-    df,
-    use_container_width=True
+    df.head(10),
+    use_container_width=True,
+    hide_index=True
 )
-
 st.write("Total Records:", f"{df.shape[0]:,}")
 st.write("Total Columns:", df.shape[1])
 
