@@ -108,6 +108,39 @@ st.write("Total Columns:", df.shape[1])
 
 
 # -------------------------------
+# MONTHLY SALES TREND
+# -------------------------------
+
+st.divider()
+
+st.header("📈 Monthly Sales Trend")
+
+df["Order Date"] = pd.to_datetime(
+    df["Order Date"],
+    errors="coerce"
+)
+
+monthly_sales = (
+    df.dropna(subset=["Order Date"])
+    .assign(
+        Month=lambda x: x["Order Date"].dt.to_period("M").astype(str)
+    )
+    .groupby("Month")["Sales"]
+    .sum()
+    .reset_index()
+)
+
+st.line_chart(
+    monthly_sales,
+    x="Month",
+    y="Sales",
+    x_label="Month",
+    y_label="Total Sales"
+)
+
+
+
+# -------------------------------
 # AI SALES PREDICTION
 # -------------------------------
 
