@@ -187,6 +187,31 @@ st.bar_chart(
 )
 
 
+# -------------------------------
+# CATEGORY-WISE PROFIT ANALYSIS
+# -------------------------------
+
+st.divider()
+
+st.header("💰 Category-wise Profit Analysis")
+
+category_profit = (
+    df.groupby("Category")["Profit"]
+    .sum()
+    .reset_index()
+    .sort_values("Profit", ascending=False)
+)
+
+st.bar_chart(
+    category_profit,
+    x="Category",
+    y="Profit",
+    x_label="Product Category",
+    y_label="Total Profit"
+)
+
+
+
 
 
 
