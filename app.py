@@ -210,6 +210,25 @@ st.bar_chart(
     y_label="Total Profit"
 )
 
+# -------------------------------
+# YEAR FILTER
+# -------------------------------
+st.divider()
+st.header("📅 Filter Sales by Year")
+
+df["Order Date"] = pd.to_datetime(df["Order Date"], errors="coerce")
+df["Year"] = df["Order Date"].dt.year
+
+selected_year = st.selectbox(
+    "Select Year",
+    sorted(df["Year"].dropna().unique())
+)
+
+filtered_df = df[df["Year"] == selected_year]
+
+st.metric("Selected Year Sales", f"${filtered_df['Sales'].sum():,.2f}")
+st.metric("Selected Year Profit", f"${filtered_df['Profit'].sum():,.2f}")
+
 
 
 
