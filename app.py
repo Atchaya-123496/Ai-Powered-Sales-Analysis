@@ -228,6 +228,24 @@ filtered_df = df[df["Year"] == selected_year]
 
 st.metric("Selected Year Sales", f"${filtered_df['Sales'].sum():,.2f}")
 st.metric("Selected Year Profit", f"${filtered_df['Profit'].sum():,.2f}")
+# Monthly Sales for Selected Year
+st.subheader(f"Monthly Sales Trend - {selected_year}")
+
+yearly_monthly_sales = (
+    filtered_df.groupby(filtered_df["Order Date"].dt.month)["Sales"]
+    .sum()
+    .reset_index()
+)
+
+yearly_monthly_sales.columns = ["Month", "Sales"]
+
+st.line_chart(
+    yearly_monthly_sales,
+    x="Month",
+    y="Sales",
+    x_label="Month",
+    y_label="Total Sales"
+)
 
 
 
