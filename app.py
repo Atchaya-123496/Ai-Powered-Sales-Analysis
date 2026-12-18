@@ -139,6 +139,31 @@ st.line_chart(
 )
 
 
+# -------------------------------
+# CATEGORY-WISE SALES ANALYSIS
+# -------------------------------
+
+st.divider()
+
+st.header("📊 Category-wise Sales Analysis")
+
+category_sales = (
+    df.groupby("Category")["Sales"]
+    .sum()
+    .reset_index()
+    .sort_values("Sales", ascending=False)
+)
+
+st.bar_chart(
+    category_sales,
+    x="Category",
+    y="Sales",
+    x_label="Product Category",
+    y_label="Total Sales"
+)
+
+
+
 
 # -------------------------------
 # AI SALES PREDICTION
