@@ -422,3 +422,29 @@ st.caption(
     "AI-Powered Sales Analysis | Python | Machine Learning | Streamlit"
 )
 
+# -------------------------------
+# ABOUT PROJECT
+# -------------------------------
+st.divider()
+st.header("ℹ️ About This Project")
+
+st.write("""
+This AI-Powered Sales Analysis project analyzes Superstore sales data
+and provides business insights through interactive visualizations.
+
+It also uses Machine Learning to predict future sales.
+
+**Technologies Used:**
+- Python
+- Pandas
+- Streamlit
+- Scikit-learn
+- Linear Regression
+- MySQL
+- Power BI
+
+**Dataset:** Superstore Sales Dataset
+
+**Developer:** Data Analytics Portfolio Project
+""")
+
