@@ -19,7 +19,21 @@ BASE_DIR = Path(__file__).parent
 DATA_PATH = BASE_DIR / "data" / "Superstore_UTF8.csv"
 MODEL_PATH = BASE_DIR / "models" / "sales_prediction_model.pkl"
 
+# -------------------------------
+# SIDEBAR
+# -------------------------------
+st.sidebar.title("📊 Sales Dashboard")
 
+st.sidebar.markdown("""
+### Navigation
+- Overview
+- Dataset Preview
+- Sales Analysis
+- AI Sales Prediction
+- About Project
+""")
+
+st.sidebar.info("AI-Powered Sales Analysis")
 # -------------------------------
 # LOAD DATASET
 # -------------------------------
