@@ -149,192 +149,192 @@ if page == "Sales Analysis":
         .reset_index()
     )
     
+     st.line_chart(
+         monthly_sales,
+         x="Month",
+         y="Sales",
+         x_label="Month",
+         y_label="Total Sales"
+        )
+    
+    
+    # -------------------------------
+    # CATEGORY-WISE SALES ANALYSIS
+    # -------------------------------
+    
+    st.divider()
+    
+    st.header("📊 Category-wise Sales Analysis")
+    
+    category_sales = (
+        df.groupby("Category")["Sales"]
+        .sum()
+        .reset_index()
+        .sort_values("Sales", ascending=False)
+    )
+    
+    st.bar_chart(
+        category_sales,
+        x="Category",
+        y="Sales",
+        x_label="Product Category",
+        y_label="Total Sales"
+    )
+    
+    
+    # -------------------------------
+    # REGION-WISE SALES ANALYSIS
+    # -------------------------------
+    
+    st.divider()
+    
+    st.header("🌎 Region-wise Sales Analysis")
+    
+    region_sales = (
+        df.groupby("Region")["Sales"]
+        .sum()
+        .reset_index()
+        .sort_values("Sales", ascending=False)
+    )
+    
+    st.bar_chart(
+        region_sales,
+        x="Region",
+        y="Sales",
+        x_label="Region",
+        y_label="Total Sales"
+    )
+    
+    
+    # -------------------------------
+    # CATEGORY-WISE PROFIT ANALYSIS
+    # -------------------------------
+    
+    st.divider()
+    
+    st.header("💰 Category-wise Profit Analysis")
+    
+    category_profit = (
+        df.groupby("Category")["Profit"]
+        .sum()
+        .reset_index()
+        .sort_values("Profit", ascending=False)
+    )
+    
+    st.bar_chart(
+        category_profit,
+        x="Category",
+        y="Profit",
+        x_label="Product Category",
+        y_label="Total Profit"
+    )
+    
+    # -------------------------------
+    # YEAR FILTER
+    # -------------------------------
+    st.divider()
+    st.header("📅 Filter Sales by Year")
+    
+    df["Order Date"] = pd.to_datetime(df["Order Date"], errors="coerce")
+    df["Year"] = df["Order Date"].dt.year
+    
+    selected_year = st.selectbox(
+        "Select Year",
+        sorted(df["Year"].dropna().unique())
+    )
+    
+    filtered_df = df[df["Year"] == selected_year]
+    
+    st.metric("Selected Year Sales", f"${filtered_df['Sales'].sum():,.2f}")
+    st.metric("Selected Year Profit", f"${filtered_df['Profit'].sum():,.2f}")
+    # Monthly Sales for Selected Year
+    st.subheader(f"Monthly Sales Trend - {selected_year}")
+    
+    yearly_monthly_sales = (
+        filtered_df.groupby(filtered_df["Order Date"].dt.month)["Sales"]
+        .sum()
+        .reset_index()
+    )
+    
+    yearly_monthly_sales.columns = ["Month", "Sales"]
+    
     st.line_chart(
-        monthly_sales,
+        yearly_monthly_sales,
         x="Month",
         y="Sales",
         x_label="Month",
         y_label="Total Sales"
     )
-
-
-# -------------------------------
-# CATEGORY-WISE SALES ANALYSIS
-# -------------------------------
-
-st.divider()
-
-st.header("📊 Category-wise Sales Analysis")
-
-category_sales = (
-    df.groupby("Category")["Sales"]
-    .sum()
-    .reset_index()
-    .sort_values("Sales", ascending=False)
-)
-
-st.bar_chart(
-    category_sales,
-    x="Category",
-    y="Sales",
-    x_label="Product Category",
-    y_label="Total Sales"
-)
-
-
-# -------------------------------
-# REGION-WISE SALES ANALYSIS
-# -------------------------------
-
-st.divider()
-
-st.header("🌎 Region-wise Sales Analysis")
-
-region_sales = (
-    df.groupby("Region")["Sales"]
-    .sum()
-    .reset_index()
-    .sort_values("Sales", ascending=False)
-)
-
-st.bar_chart(
-    region_sales,
-    x="Region",
-    y="Sales",
-    x_label="Region",
-    y_label="Total Sales"
-)
-
-
-# -------------------------------
-# CATEGORY-WISE PROFIT ANALYSIS
-# -------------------------------
-
-st.divider()
-
-st.header("💰 Category-wise Profit Analysis")
-
-category_profit = (
-    df.groupby("Category")["Profit"]
-    .sum()
-    .reset_index()
-    .sort_values("Profit", ascending=False)
-)
-
-st.bar_chart(
-    category_profit,
-    x="Category",
-    y="Profit",
-    x_label="Product Category",
-    y_label="Total Profit"
-)
-
-# -------------------------------
-# YEAR FILTER
-# -------------------------------
-st.divider()
-st.header("📅 Filter Sales by Year")
-
-df["Order Date"] = pd.to_datetime(df["Order Date"], errors="coerce")
-df["Year"] = df["Order Date"].dt.year
-
-selected_year = st.selectbox(
-    "Select Year",
-    sorted(df["Year"].dropna().unique())
-)
-
-filtered_df = df[df["Year"] == selected_year]
-
-st.metric("Selected Year Sales", f"${filtered_df['Sales'].sum():,.2f}")
-st.metric("Selected Year Profit", f"${filtered_df['Profit'].sum():,.2f}")
-# Monthly Sales for Selected Year
-st.subheader(f"Monthly Sales Trend - {selected_year}")
-
-yearly_monthly_sales = (
-    filtered_df.groupby(filtered_df["Order Date"].dt.month)["Sales"]
-    .sum()
-    .reset_index()
-)
-
-yearly_monthly_sales.columns = ["Month", "Sales"]
-
-st.line_chart(
-    yearly_monthly_sales,
-    x="Month",
-    y="Sales",
-    x_label="Month",
-    y_label="Total Sales"
-)
-
-# -------------------------------
-# CATEGORY FILTER
-# -------------------------------
-st.divider()
-st.header("📦 Filter Sales by Category")
-
-selected_category = st.selectbox(
-    "Select Category",
-    sorted(df["Category"].unique())
-)
-
-category_filtered_df = df[df["Category"] == selected_category]
-
-col1, col2 = st.columns(2)
-
-with col1:
-    st.metric(
-        "Category Sales",
-        f"${category_filtered_df['Sales'].sum():,.2f}"
-    )
-
-with col2:
-    st.metric(
-        "Category Profit",
-        f"${category_filtered_df['Profit'].sum():,.2f}"
-    )
-# -------------------------------
-# REGION FILTER
-# -------------------------------
-st.divider()
-st.header("🌎 Filter Sales by Region")
-
-selected_region = st.selectbox(
-    "Select Region",
-    sorted(df["Region"].unique())
-)
-
-region_filtered_df = df[df["Region"] == selected_region]
-
-col1, col2 = st.columns(2)
-
-with col1:
-    st.metric(
-        "Region Sales",
-        f"${region_filtered_df['Sales'].sum():,.2f}"
-    )
-
-with col2:
-    st.metric(
-        "Region Profit",
-        f"${region_filtered_df['Profit'].sum():,.2f}"
+    
+    # -------------------------------
+    # CATEGORY FILTER
+    # -------------------------------
+    st.divider()
+    st.header("📦 Filter Sales by Category")
+    
+    selected_category = st.selectbox(
+        "Select Category",
+        sorted(df["Category"].unique())
     )
     
-# -------------------------------
-# DOWNLOAD FILTERED DATA
-# -------------------------------
-st.subheader("📥 Download Region Data")
-
-csv_data = region_filtered_df.to_csv(index=False).encode("utf-8")
-
-st.download_button(
-    label="Download CSV",
-    data=csv_data,
-    file_name=f"{selected_region}_Sales_Data.csv",
-    mime="text/csv"
-)
-
-
-
+    category_filtered_df = df[df["Category"] == selected_category]
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.metric(
+            "Category Sales",
+            f"${category_filtered_df['Sales'].sum():,.2f}"
+        )
+    
+    with col2:
+        st.metric(
+            "Category Profit",
+            f"${category_filtered_df['Profit'].sum():,.2f}"
+        )
+    # -------------------------------
+    # REGION FILTER
+    # -------------------------------
+    st.divider()
+    st.header("🌎 Filter Sales by Region")
+    
+    selected_region = st.selectbox(
+        "Select Region",
+        sorted(df["Region"].unique())
+    )
+    
+    region_filtered_df = df[df["Region"] == selected_region]
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.metric(
+            "Region Sales",
+            f"${region_filtered_df['Sales'].sum():,.2f}"
+        )
+    
+    with col2:
+        st.metric(
+            "Region Profit",
+            f"${region_filtered_df['Profit'].sum():,.2f}"
+        )
+        
+    # -------------------------------
+    # DOWNLOAD FILTERED DATA
+    # -------------------------------
+    st.subheader("📥 Download Region Data")
+    
+    csv_data = region_filtered_df.to_csv(index=False).encode("utf-8")
+    
+    st.download_button(
+        label="Download CSV",
+        data=csv_data,
+        file_name=f"{selected_region}_Sales_Data.csv",
+        mime="text/csv"
+    )
+    
+    
+    
 
 
 # -------------------------------
