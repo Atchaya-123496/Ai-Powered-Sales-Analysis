@@ -38,11 +38,18 @@ h1 {
     font-weight: 700;
 }
 
+/* Project Subtitle */
+.stApp p {
+    color: #475569;
+    font-size: 15px;
+}
+
 /* Section Headings */
 h2, h3 {
     color: #123B66;
     font-weight: 600;
 }
+
 
 /* Sidebar */
 [data-testid="stSidebar"] {
