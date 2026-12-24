@@ -86,26 +86,27 @@ st.write(
 # -------------------------------
 # BUSINESS OVERVIEW
 # -------------------------------
+if page == "Overview":
+    
+    st.header("Business Overview")
 
-st.header("Business Overview")
-
-col1, col2, col3, col4 = st.columns(4)
-
-with col1:
-    total_sales = df["Sales"].sum()
-    st.metric("Total Sales", f"${total_sales:,.2f}")
-
-with col2:
-    total_profit = df["Profit"].sum()
-    st.metric("Total Profit", f"${total_profit:,.2f}")
-
-with col3:
-    total_orders = df["Order ID"].nunique()
-    st.metric("Total Orders", f"{total_orders:,}")
-
-with col4:
-    total_quantity = df["Quantity"].sum()
-    st.metric("Total Quantity", f"{total_quantity:,}")
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        total_sales = df["Sales"].sum()
+        st.metric("Total Sales", f"${total_sales:,.2f}")
+    
+    with col2:
+        total_profit = df["Profit"].sum()
+        st.metric("Total Profit", f"${total_profit:,.2f}")
+    
+    with col3:
+        total_orders = df["Order ID"].nunique()
+        st.metric("Total Orders", f"{total_orders:,}")
+    
+    with col4:
+        total_quantity = df["Quantity"].sum()
+        st.metric("Total Quantity", f"{total_quantity:,}")
 
 
 # -------------------------------
