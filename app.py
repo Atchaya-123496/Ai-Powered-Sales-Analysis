@@ -24,14 +24,16 @@ MODEL_PATH = BASE_DIR / "models" / "sales_prediction_model.pkl"
 # -------------------------------
 st.sidebar.title("📊 Sales Dashboard")
 
-st.sidebar.markdown("""
-### Navigation
-- Overview
-- Dataset Preview
-- Sales Analysis
-- AI Sales Prediction
-- About Project
-""")
+page = st.sidebar.radio(
+    "Navigation",
+    [
+        "Overview",
+        "Dataset Preview",
+        "Sales Analysis",
+        "AI Sales Prediction",
+        "About Project"
+    ]
+)
 
 st.sidebar.info("AI-Powered Sales Analysis")
 # -------------------------------
