@@ -340,62 +340,62 @@ st.download_button(
 # -------------------------------
 # AI SALES PREDICTION
 # -------------------------------
-
-st.divider()
-
-st.header("🤖 AI Sales Prediction")
-
-st.write(
-    "Enter the details below to predict monthly sales "
-    "using the trained Linear Regression model."
-)
-
-with st.form("prediction_form"):
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        year = st.number_input(
-            "Year",
-            min_value=2014,
-            max_value=2035,
-            value=2018,
-            step=1
-        )
-
-        month_number = st.selectbox(
-            "Month",
-            options=list(range(1, 13)),
-            format_func=lambda x: pd.Timestamp(
-                month=x, day=1, year=2024
-            ).strftime("%B")
-        )
-
-        lag_1 = st.number_input(
-            "Previous Month Sales (Lag_1)",
-            min_value=0.0,
-            value=50000.0,
-            step=1000.0
-        )
-
-    with col2:
-        lag_2 = st.number_input(
-            "Sales 2 Months Before (Lag_2)",
-            min_value=0.0,
-            value=48000.0,
-            step=1000.0
-        )
-
-        lag_3 = st.number_input(
-            "Sales 3 Months Before (Lag_3)",
-            min_value=0.0,
-            value=45000.0,
-            step=1000.0
-        )
-
-    predict_button = st.form_submit_button(
-        "Predict Sales"
+if page == "AI Sales Prediction":
+    st.divider()
+    
+    st.header("🤖 AI Sales Prediction")
+    
+    st.write(
+        "Enter the details below to predict monthly sales "
+        "using the trained Linear Regression model."
     )
+    
+    with st.form("prediction_form"):
+    
+        col1, col2 = st.columns(2)
+    
+        with col1:
+            year = st.number_input(
+                "Year",
+                min_value=2014,
+                max_value=2035,
+                value=2018,
+                step=1
+            )
+    
+            month_number = st.selectbox(
+                "Month",
+                options=list(range(1, 13)),
+                format_func=lambda x: pd.Timestamp(
+                    month=x, day=1, year=2024
+                ).strftime("%B")
+            )
+    
+            lag_1 = st.number_input(
+                "Previous Month Sales (Lag_1)",
+                min_value=0.0,
+                value=50000.0,
+                step=1000.0
+            )
+    
+        with col2:
+            lag_2 = st.number_input(
+                "Sales 2 Months Before (Lag_2)",
+                min_value=0.0,
+                value=48000.0,
+                step=1000.0
+            )
+    
+            lag_3 = st.number_input(
+                "Sales 3 Months Before (Lag_3)",
+                min_value=0.0,
+                value=45000.0,
+                step=1000.0
+            )
+    
+        predict_button = st.form_submit_button(
+            "Predict Sales"
+        )
 
 
 # -------------------------------
