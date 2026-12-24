@@ -19,6 +19,67 @@ BASE_DIR = Path(__file__).parent
 DATA_PATH = BASE_DIR / "data" / "Superstore_UTF8.csv"
 MODEL_PATH = BASE_DIR / "models" / "sales_prediction_model.pkl"
 
+# -------------------------------
+# PROFESSIONAL UI STYLING
+# -------------------------------
+
+st.markdown("""
+<style>
+
+/* Main Background */
+.stApp {
+    background-color: #F3F6FA;
+    color: #1E293B;
+}
+
+/* Main Title */
+h1 {
+    color: #123B66;
+    font-weight: 700;
+}
+
+/* Section Headings */
+h2, h3 {
+    color: #123B66;
+    font-weight: 600;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #123B66;
+}
+
+[data-testid="stSidebar"] * {
+    color: white;
+}
+
+/* Metric Cards */
+[data-testid="stMetric"] {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Buttons */
+.stButton button,
+.stDownloadButton button,
+.stFormSubmitButton button {
+    background-color: #2589E8;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+}
+
+/* Dividers */
+hr {
+    border-color: #DCE4EE;
+}
+
+</style>
+""", unsafe_allow_html=True)
 
 # -------------------------------
 # SIDEBAR
