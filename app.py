@@ -464,6 +464,5 @@ It also uses Machine Learning to predict future sales.
 
 **Dataset:** Superstore Sales Dataset
 
-**Developer:** Data Analytics Portfolio Project
-""")
+**Developer:** Data Analytics Portfolio Project """)
 
