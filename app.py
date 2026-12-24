@@ -1,4 +1,5 @@
 
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -19,6 +20,7 @@ BASE_DIR = Path(__file__).parent
 DATA_PATH = BASE_DIR / "data" / "Superstore_UTF8.csv"
 MODEL_PATH = BASE_DIR / "models" / "sales_prediction_model.pkl"
 
+
 # -------------------------------
 # PROFESSIONAL UI STYLING
 # -------------------------------
@@ -32,41 +34,66 @@ st.markdown("""
     color: #1E293B;
 }
 
-/* Main Title */
-h1 {
-    color: #123B66;
-    font-weight: 700;
+/* Main Content Spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
 }
 
-/* Project Subtitle */
-.stApp p {
-    color: #475569;
-    font-size: 15px;
+/* Main Title */
+h1 {
+    color: #123B66 !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.5px;
 }
 
 /* Section Headings */
 h2, h3 {
-    color: #123B66;
-    font-weight: 600;
+    color: #123B66 !important;
+    font-weight: 650 !important;
 }
 
+/* Paragraph Text */
+.stApp p {
+    color: #475569;
+    font-size: 15px;
+}
 
 /* Sidebar */
 [data-testid="stSidebar"] {
     background-color: #123B66;
 }
 
-[data-testid="stSidebar"] * {
-    color: white;
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 {
+    color: white !important;
+}
+
+/* Sidebar Navigation */
+[data-testid="stSidebar"] label {
+    color: white !important;
 }
 
 /* Metric Cards */
 [data-testid="stMetric"] {
-    background-color: white;
+    background-color: #FFFFFF;
     padding: 20px;
     border-radius: 12px;
     border: 1px solid #E2E8F0;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 3px 8px rgba(18, 59, 102, 0.06);
+}
+
+/* Metric Labels */
+[data-testid="stMetricLabel"] {
+    color: #64748B !important;
+    font-weight: 600;
+}
+
+/* Metric Values */
+[data-testid="stMetricValue"] {
+    color: #123B66 !important;
+    font-weight: 750;
 }
 
 /* Buttons */
@@ -75,18 +102,62 @@ h2, h3 {
 .stFormSubmitButton button {
     background-color: #2589E8;
     color: white;
-    border-radius: 8px;
     border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
     font-weight: 600;
+    transition: 0.2s ease;
 }
 
-/* Dividers */
+/* Button Hover */
+.stButton button:hover,
+.stDownloadButton button:hover,
+.stFormSubmitButton button:hover {
+    background-color: #123B66;
+    color: white;
+    border: none;
+}
+
+/* Input Fields */
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] {
+    border-radius: 8px;
+}
+
+/* Charts and Dataframes */
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Form Container */
+[data-testid="stForm"] {
+    background-color: #FFFFFF;
+    padding: 22px;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+/* Divider */
 hr {
-    border-color: #DCE4EE;
+    border-color: #DCE4EE !important;
+}
+
+/* Success Messages */
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* Footer */
+footer {
+    visibility: hidden;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
 
 # -------------------------------
 # SIDEBAR
@@ -564,5 +635,3 @@ st.divider()
 st.caption(
     "AI-Powered Sales Analysis | Python | Machine Learning | Streamlit"
 )
-
-
