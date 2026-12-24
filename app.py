@@ -128,33 +128,34 @@ if page == "Dataset Preview":
 # -------------------------------
 # MONTHLY SALES TREND
 # -------------------------------
-
-st.divider()
-
-st.header("📈 Monthly Sales Trend")
-
-df["Order Date"] = pd.to_datetime(
-    df["Order Date"],
-    errors="coerce"
-)
-
-monthly_sales = (
-    df.dropna(subset=["Order Date"])
-    .assign(
-        Month=lambda x: x["Order Date"].dt.to_period("M").astype(str)
+if page == "Sales Analysis":
+    
+    st.divider()
+    
+    st.header("📈 Monthly Sales Trend")
+    
+    df["Order Date"] = pd.to_datetime(
+        df["Order Date"],
+        errors="coerce"
     )
-    .groupby("Month")["Sales"]
-    .sum()
-    .reset_index()
-)
-
-st.line_chart(
-    monthly_sales,
-    x="Month",
-    y="Sales",
-    x_label="Month",
-    y_label="Total Sales"
-)
+    
+    monthly_sales = (
+        df.dropna(subset=["Order Date"])
+        .assign(
+            Month=lambda x: x["Order Date"].dt.to_period("M").astype(str)
+        )
+        .groupby("Month")["Sales"]
+        .sum()
+        .reset_index()
+    )
+    
+    st.line_chart(
+        monthly_sales,
+        x="Month",
+        y="Sales",
+        x_label="Month",
+        y_label="Total Sales"
+    )
 
 
 # -------------------------------
