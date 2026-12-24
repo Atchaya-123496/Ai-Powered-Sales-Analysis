@@ -112,16 +112,17 @@ if page == "Overview":
 # -------------------------------
 # DATASET PREVIEW
 # -------------------------------
-
-st.header("Dataset Preview")
-
-st.dataframe(
-    df.head(10),
-    use_container_width=True,
-    hide_index=True
-)
-st.write("Total Records:", f"{df.shape[0]:,}")
-st.write("Total Columns:", df.shape[1])
+if page == "Dataset Preview":
+    
+    st.header("Dataset Preview")
+    
+    st.dataframe(
+        df.head(10),
+        use_container_width=True,
+        hide_index=True
+    )
+    st.write("Total Records:", f"{df.shape[0]:,}")
+    st.write("Total Columns:", df.shape[1])
 
 
 # -------------------------------
