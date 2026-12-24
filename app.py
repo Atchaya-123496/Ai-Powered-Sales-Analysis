@@ -149,7 +149,7 @@ if page == "Sales Analysis":
         .reset_index()
     )
     
-     st.line_chart(
+    st.line_chart(
          monthly_sales,
          x="Month",
          y="Sales",
